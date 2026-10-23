@@ -1,0 +1,22 @@
+@startuml
+package "Geometri" {
+    class Point {
+        - x: double
+        - y: double
+        + Point(x: double, y: double)
+        + movePoint(moveX: double, MoveY: double)
+        + toString() : String
+        + getDistance() : double
+
+    }
+
+    class Line {
+        - startpoint: Point
+        - endPoint: Point
+        + Line(start: Point, end: Point)
+        + getLength(): double
+    }
+}
+
+Line --> Point
+@endum

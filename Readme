@@ -10,3 +10,13 @@ Kursiva metoder under uppgift c) är inte ett krav för att bli godkänd, utan b
         En metod som räknar ut avståndet mellan de två punkterna
         En metod som förlänger linjen med en skalär.
         En metod som tar en annan linje som inargument och som ska returnera om linjen är parallell till originallinjen.
+
+    c) Definiera även en klass som vi kallar för “Triangle”, den ska innehålla den information som krävs för att definiera en triangel. Klassen ska även minst innehålla följande metoder:
+        En konstruktor som tar in tre punkter och sparar dessa som instansvariabler. En triangel består av tre punkter.
+        En metod som beräknar triangelns omkrets.
+        Metod(er) för att hämta triangelns koordinater för de tre hörnen, samt metod(er) för att ändra värden på triangelns hörns koordinater.
+        En metod som beräknar triangelns area, ska fungera för alla typer av trianglar (tips se Herons formel).
+        En metod som tar en annan triangel som inargument och som avgör om den är likformig med vår existerande triangel
+        En metod som tar en annan triangel som inargument och som avgör om dessa är kongruenta.
+        En metod som flyttar triangeln i koordinatsystemet.
+

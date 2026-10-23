@@ -9,21 +9,38 @@ public class Point {
         this.y = y;
     }
 
-    public void movePoint(double moveX, double moveY){
-        this.x += moveX;
-        this.y += moveY;
-
-    }
     @Override
     public String toString() {
         return String.valueOf(this.x) + ", " + String.valueOf(this.y);
     }
 
-    public double getDistance(){
+    public void movePoint(double moveX, double moveY){
+        this.x += moveX;
+        this.y += moveY;
+
+    }
+
+    public double getDistanceFromOrigo(){
          return Math.sqrt(Math.pow(this.x, 2) + Math.pow(this.y, 2));
     }
-    public getCoordinates(){
+    public  void getCoordinates(){
 
+    }
+
+    public double getX() {
+        return x;
+    }
+
+    public void setX(double newX) {
+        this.x = newX;
+    }
+
+    public double getY() {
+        return y;
+    }
+
+    public void setY(double newY) {
+        this.y = newY;
     }
 }
 
