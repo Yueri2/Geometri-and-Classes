@@ -1,7 +1,7 @@
-Elev - Uppgift: Geometri och klasser
+Elev - Uppgift: geometri och klasser
 
 Kursiva metoder under uppgift c) är inte ett krav för att bli godkänd, utan bara lite extra utmaning.
-    a) Definiera en klass “Geometri.Point” som anger en punkt i ett tvådimensionellt koordinatsystem. Skapa en klassfil och en konstruktor.
+    a) Definiera en klass “geometri.Point” som anger en punkt i ett tvådimensionellt koordinatsystem. Skapa en klassfil och en konstruktor.
         Låt klassen innehålla en metod som anger hur långt punkten ligger från origo.
         Lägg också till de två metoderna “moveHorizontal()” och “moveVertical()” som flyttar den aktuella punkten. Metoderna ska ha en parameter som anger hur långt punkten ska flyttas. Ett positivt värde anger flyttning år höger resp. uppåt och ett negativt värde flyttning åt vänster resp. neråt.
 

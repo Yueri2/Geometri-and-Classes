@@ -1,4 +1,4 @@
-package Geometri;
+package geometri;
 
 public class Point {
     private double x;
@@ -11,7 +11,7 @@ public class Point {
 
     @Override
     public String toString() {
-        return String.valueOf(this.x) + ", " + String.valueOf(this.y);
+        return this.x + ", " + this.y;
     }
 
     public void movePoint(double moveX, double moveY){
@@ -22,9 +22,6 @@ public class Point {
 
     public double getDistanceFromOrigo(){
          return Math.sqrt(Math.pow(this.x, 2) + Math.pow(this.y, 2));
-    }
-    public  void getCoordinates(){
-
     }
 
     public double getX() {
