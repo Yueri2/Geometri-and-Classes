@@ -1,22 +1,41 @@
 @startuml
 package "Geometri" {
-    class Point {
-        - x: double
+class Point {
+	- x: double
         - y: double
         + Point(x: double, y: double)
+	+ toString() : String
         + movePoint(moveX: double, MoveY: double)
-        + toString() : String
-        + getDistance() : double
+	+ moveHorizontal(distance : double)
+	+ moveVertical(distance : double)
+        + getDistanceFromOrigo() : double
+	+ getX() : double
+	+ setX(newX : double) : void
+	+ getY() : double 
+	+ setY(newX : double) : void
 
     }
 
-    class Line {
+class Line {
         - startpoint: Point
         - endPoint: Point
         + Line(start: Point, end: Point)
-        + getLength(): double
+        + getLineLength(): double
+	+ extendLineByScalar(constant : double) : void
+	+ <<static>> isParallel(line1 : Line, line2 : Line) : Boolean
+	+ getStartpoint() : Point
+	+ getEndepoint() : Point
+	+ getDeltaX() : double
+	+ getDeltaY() : double
+	+ getKValue() : double 
     }
+
+class Triangle {
+	
+
 }
 
 Line --> Point
+Triangle --> Line
+Triangle --> Point
 @endum

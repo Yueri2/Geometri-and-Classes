@@ -18,10 +18,10 @@ public class Line {
         return Math.sqrt(Math.pow(endPoint.getX() - startPoint.getX(), 2) + Math.pow(endPoint.getY() - startPoint.getY(), 2));
     }
 
-    public void extendLineByScalar(double k) {
+    public void extendLineByScalar(double constant) {
 
-        endPoint.setX(startPoint.getX() + (getDeltaX() * k));
-        endPoint.setY(startPoint.getY() + (getDeltaY() * k));
+        endPoint.setX(startPoint.getX() + (getDeltaX() * constant));
+        endPoint.setY(startPoint.getY() + (getDeltaY() * constant));
     }
 
     public static boolean isParallel(Line line1, Line line2) {
@@ -30,7 +30,7 @@ public class Line {
         // The lines are parallel if and only if  𝑚1=𝑚2
         // or try to see if both k's are equal
 
-        return line1.getK() == line2.getK();
+        return line1.getKValue() == line2.getKValue();
     }
 
     public Point getStartpoint() {
@@ -48,7 +48,7 @@ public class Line {
     public double getDeltaY() {
         return endPoint.getY() - startPoint.getY();
     }
-    public double getK() {
+    public double getKValue() {
         return getDeltaY() / getDeltaX();
     }
 

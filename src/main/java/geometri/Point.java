@@ -14,10 +14,16 @@ public class Point {
         return this.x + ", " + this.y;
     }
 
-    public void movePoint(double moveX, double moveY){
-        this.x += moveX;
-        this.y += moveY;
+    public void moveHorizontal(double distance){
+        this.x += distance;
+    }
+    public void moveVertical(double distance){
+        this.y += distance;
+    }
 
+    public void movePoint(double moveX, double moveY){
+        moveHorizontal(moveX);
+        moveVertical(moveY);
     }
 
     public double getDistanceFromOrigo(){

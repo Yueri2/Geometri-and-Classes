@@ -1,22 +1,21 @@
 Elev - Uppgift: geometri och klasser
 
-Kursiva metoder under uppgift c) är inte ett krav för att bli godkänd, utan bara lite extra utmaning.
-    a) Definiera en klass “geometri.Point” som anger en punkt i ett tvådimensionellt koordinatsystem. Skapa en klassfil och en konstruktor.
-        Låt klassen innehålla en metod som anger hur långt punkten ligger från origo.
-        Lägg också till de två metoderna “moveHorizontal()” och “moveVertical()” som flyttar den aktuella punkten. Metoderna ska ha en parameter som anger hur långt punkten ska flyttas. Ett positivt värde anger flyttning år höger resp. uppåt och ett negativt värde flyttning åt vänster resp. neråt.
+[X]    a) Definiera en klass “geometri.Point” som anger en punkt i ett tvådimensionellt koordinatsystem. Skapa en klass fil och en konstruktor.
+    [X]    Låt klassen innehålla en metod som anger hur långt punkten ligger från origo.
+    [X]    Lägg också till de två metoderna “moveHorizontal()” och “moveVertical()” som flyttar den aktuella punkten. Metoderna ska ha en parameter som anger hur långt punkten ska flyttas. Ett positivt värde anger flyttning år höger resp. uppåt och ett negativt värde flyttning åt vänster resp. neråt.
 
 
-    b) Definiera även en klass som vi kallar “Line”, den ska innehålla två punkter. Klassen ska innehålla följande metoder:
-        En metod som räknar ut avståndet mellan de två punkterna
-        En metod som förlänger linjen med en skalär.
-        En metod som tar en annan linje som inargument och som ska returnera om linjen är parallell till originallinjen.
+[X]    b) Definiera även en klass som vi kallar “Line”, den ska innehålla två punkter. Klassen ska innehålla följande metoder:
+    [X]    En metod som räknar ut avståndet mellan de två punkterna
+    [X]    En metod som förlänger linjen med en skalär.
+    [X]    En metod som tar en annan linje som inargument och som ska returnera om linjen är parallell till originallinjen.
 
     c) Definiera även en klass som vi kallar för “Triangle”, den ska innehålla den information som krävs för att definiera en triangel. Klassen ska även minst innehålla följande metoder:
-        En konstruktor som tar in tre punkter och sparar dessa som instansvariabler. En triangel består av tre punkter.
-        En metod som beräknar triangelns omkrets.
-        Metod(er) för att hämta triangelns koordinater för de tre hörnen, samt metod(er) för att ändra värden på triangelns hörns koordinater.
-        En metod som beräknar triangelns area, ska fungera för alla typer av trianglar (tips se Herons formel).
-        En metod som tar en annan triangel som inargument och som avgör om den är likformig med vår existerande triangel
-        En metod som tar en annan triangel som inargument och som avgör om dessa är kongruenta.
-        En metod som flyttar triangeln i koordinatsystemet.
+    [X]    En konstruktor som tar in tre punkter och sparar dessa som instansvariabler. En triangel består av tre punkter.
+    [X]    En metod som beräknar triangelns omkrets.
+    [X]    Metod(er) för att hämta triangelns koordinater för de tre hörnen, samt metod(er) för att ändra värden på triangelns hörns koordinater.
+    [X]    En metod som beräknar triangelns area, ska fungera för alla typer av trianglar (tips se Herons formel).
+    [X]    En metod som tar en annan triangel som inargument och som avgör om den är likformig med vår existerande triangel
+    [X]    En metod som tar en annan triangel som inargument och som avgör om dessa är kongruenta.
+    [X]    En metod som flyttar triangeln i koordinatsystemet.
 
