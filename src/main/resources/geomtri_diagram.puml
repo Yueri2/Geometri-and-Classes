@@ -2,13 +2,13 @@
 package "Geometri" {
 class Point {
 	- x: double
-        - y: double
-        + Point(x: double, y: double)
+    - y: double
+    + Point(x: double, y: double)
 	+ toString() : String
-        + movePoint(moveX: double, MoveY: double)
+    + movePoint(moveX: double, MoveY: double)
 	+ moveHorizontal(distance : double)
 	+ moveVertical(distance : double)
-        + getDistanceFromOrigo() : double
+    + getDistanceFromOrigo() : double
 	+ getX() : double
 	+ setX(newX : double) : void
 	+ getY() : double 
@@ -17,10 +17,11 @@ class Point {
     }
 
 class Line {
-        - startpoint: Point
-        - endPoint: Point
-        + Line(start: Point, end: Point)
-        + getLineLength(): double
+    - startpoint: Point
+    - endPoint: Point
+    + Line(start: Point, end: Point)
+    + toString() : String
+    + getLineLength(): double
 	+ extendLineByScalar(constant : double) : void
 	+ <<static>> isParallel(line1 : Line, line2 : Line) : Boolean
 	+ getStartpoint() : Point
@@ -31,8 +32,24 @@ class Line {
     }
 
 class Triangle {
-	
-
+	- vertex1 : Point
+	- vertex2 : Point
+	- vertex3 : Point
+	- triangleLine1 : Line
+	- triangleLine2 : Line
+	- triangleLine3 : Line
+	+ toString() : String
+    + getTriangleCircumference() : double
+    + getTriangleArea() : double
+    + checkUniformTriangle(refrenceTriangle : Triangle) : boolean
+    + checkCongurentriangle(refrenceTriangle : Triangle) : boolean
+    + moveTriangle(moveX, moveY : double) : Triangle
+    + getVertex1() : Point
+    + setVertex1(vertex : Point) : void
+    + getVertex2() : Point
+    + setVertex2(vertex : Point) : void
+    + getVertex3() : Point
+    + setVertex3(vertex : Point) : void
 }
 
 Line --> Point
