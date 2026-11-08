@@ -1,14 +1,21 @@
-package geometri;
+package geometri.TriangleClasses;
+
+import geometri.Line;
+import geometri.Point;
 
 import java.util.Arrays;
 
 public class Triangle {
-    private Point vertex1;
-    private Point vertex2;
-    private Point vertex3;
-    private Line triangleLine1;
-    private Line triangleLine2;
-    private Line triangleLine3;
+    protected Point vertex1;
+    protected Point vertex2;
+    protected Point vertex3;
+    protected Line triangleLine1;
+    protected Line triangleLine2;
+    protected Line triangleLine3;
+
+    public Triangle() {
+        this(new Point(0,0), new Point(1, 1), new Point(2, 0));
+    }
 
     public Triangle(Point vertex1, Point vertex2, Point vertex3) {
         this.vertex1 = vertex1;
@@ -82,6 +89,8 @@ public class Triangle {
     }
     public void setVertex1(Point vertex) {
         this.vertex1 = vertex;
+        this.triangleLine1 = new Line(this.vertex1, this.vertex2);
+        this.triangleLine1 = new Line(this.vertex1, this.vertex3);
     }
 
     public Point getVertex2() {

@@ -1,5 +1,7 @@
-package geometri;
+package geometri.TriangleTests;
 
+import geometri.Point;
+import geometri.TriangleClasses.Triangle;
 import org.junit.jupiter.api.*;
 
 public class TriangleTest {

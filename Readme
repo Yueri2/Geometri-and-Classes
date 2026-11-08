@@ -19,3 +19,32 @@ Elev - Uppgift: geometri och klasser
     [X]    En metod som tar en annan triangel som inargument och som avgör om dessa är kongruenta.
     [X]    En metod som flyttar triangeln i koordinatsystemet.
 
+    d) När “Triangle” nu är skapad så måste vi se till att det finns flera typer av trianglar, detta ska vi lösa med hjälp av hierarkiskt arv. Nu ska ni definiera fyra nya klasser.
+    “EquilateralTriangle” (liksidig triangel), "IsoscelesTriangle" (likbent triangel), “RightAngledTriangle” (rätvinklig triangel)
+    och “ScaleneTriangle” (alla sidor/vinklar är olika) (Läs definitioner på: https://www.bbc.co.uk/bitesize/articles/zggsfrd#zfqpb7h ).
+    Alla dessa klasser ska ärva från er superklass “Triangle”, som ni redan har skapat.
+
+    [X] I huvudklassen Triangle så ska ni lägga till en konstruktor som inte tar in några argument.
+    Den ska sätta triangelns tre olika punkter till koordinaterna: (0, 0) , (1, 1) , (2, 0).
+
+    [X] Konstruktorn till EquilateralTriangle ska ta in en punkt för hörnet längst till vänster på triangeln samt en sidlängd.
+    Med informationen från dessa kan ni nu skapa en korrekt triangel i subklassens konstruktor.
+
+    [X] Konstruktorn till RightAngledTriangle ska ta in en punkt som markerar hörnet för den räta vinkeln,
+    samt två sidlängder för de båda kateterna. Med informationen från dessa kan ni nu skapa en korrekt triangel i subklassens konstruktor.
+
+    [] Konstruktorn till IsoscelesTriangle ska ta in en punkt för triangelns vänstra hörn, en sidlängd för triangelns bas
+    och en längd för triangelns höjd, Med informationen från dessa kan ni nu skapa en korrekt triangel i subklassens konstruktor.
+
+    [] Konstruktorn till ScaleneTriangle ska ta in tre punkter och sätta dem till hörn. Nu måste ni garantera att dessa ger
+    tre olika sidlängder. Med informationen från dessa kan ni nu skapa en korrekt triangel i subklassens konstruktor.
+
+    [] Fundera nu på synligheten för alla metoder i “Triangle”. Vilka ska vara public/private/protected?
+
+    [] Lägg till en metod med signaturen: public String toString() i klassen “Triangle” som returnerar de tre punkterna
+    som triangeln består av, som en sträng. Ex. “(0, 0) (5, 0) (1, 3)”
+
+    [] Lägg till metoden double[] getAngles() i klassen “RightAngledTriangle”. Som returnerar en lista med triangelns vinklar i grader.
+
+    [] Lägg till en överskuggad metod med signaturen: public String toString() i klassen  "IsoscelesTriangle" som även skriver ut basvinklarna.
+    Ex. “(0, 0) (5, 0) (1, 3) with base angle: 65 degrees”
