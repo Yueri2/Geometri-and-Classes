@@ -1,4 +1,22 @@
 @startuml
+
+skinparam groupInheritance 2
+skinparam linetype ortho
+skinparam nodesep 25
+skinparam nodesep 60
+
+<style>
+circle {
+  .hide {
+    BackgroundColor transparent
+    LineColor transparent
+    FontColor transparent
+    MaximumWidth 1
+  }
+}
+</style>
+
+
 package "Geometri" {
 class Point {
 	- x: double
@@ -52,7 +70,24 @@ class Triangle {
     + setVertex3(vertex : Point) : void
 }
 
+class EquilateralTriangle
+
+class IsoscelesTriangle
+
+class RightAngledTriangle
+
+class ScaleneTriangle
+
+circle junction <<hide>>
+
+junction --|> Triangle
+EquilateralTriangle -- junction
+IsoscelesTriangle -- junction
+RightAngledTriangle -- junction
+ScaleneTriangle -- junction
+
 Line --> Point
 Triangle --> Line
 Triangle --> Point
+
 @endum

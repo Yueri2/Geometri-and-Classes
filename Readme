@@ -48,3 +48,10 @@ Elev - Uppgift: geometri och klasser
 
     [] Lägg till en överskuggad metod med signaturen: public String toString() i klassen  "IsoscelesTriangle" som även skriver ut basvinklarna.
     Ex. “(0, 0) (5, 0) (1, 3) with base angle: 65 degrees”
+
+    I det här stadiet ska ni ha implementerat så mycket av tidigare uppgifter som möjligt, som ni har hunnit (bortsett från det kursiva).
+    [ ] Fundera ut vilken klass som är mest logisk att göra om till en abstrakt klass, vilka metoder som ska vara abstrakta samt om något
+        konkret (eller abstrakt) ska läggas till i superklassen eller de olika subklasserna. Glöm  i så fall inte överskuggning i subklasser.
+
+    Sista steget av Triangelprogrammet är att lägga till interface(s) till era klasser, alternativt motivera/abstrahera redan existerande funktionalitet genom ett interface.
+    Ni ska helst hitta på egna interface som ger klasserna en viss typ av gemensam funktionalitet. Detta handlar om att utöka det vi redan har skapat.

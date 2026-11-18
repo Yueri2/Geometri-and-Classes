@@ -5,7 +5,7 @@ import geometri.Point;
 
 import java.util.Arrays;
 
-public class Triangle {
+public abstract class Triangle {
     protected Point vertex1;
     protected Point vertex2;
     protected Point vertex3;
@@ -27,6 +27,8 @@ public class Triangle {
         this.triangleLine3 = new Line(vertex3, vertex1);
     }
 
+
+    // make it print in a better way so its clear
     @Override
     public String toString() {
         return (this.vertex1.toString()) + ", " + (this.vertex2.toString()) + ", " + (this.vertex3.toString());
@@ -41,8 +43,7 @@ public class Triangle {
         double side1 = triangleLine1.getLineLength();
         double side2 = triangleLine2.getLineLength();
         double side3 = triangleLine3.getLineLength();
-        double area = Math.sqrt( halfCircumference * (halfCircumference - side1) * (halfCircumference - side2 ) * (halfCircumference - side3 ));
-        return area;
+        return Math.sqrt( halfCircumference * (halfCircumference - side1) * (halfCircumference - side2 ) * (halfCircumference - side3 ));
     }
 
     public boolean checkUniformTriangle(Triangle refrenceTriangle) {
@@ -76,12 +77,11 @@ public class Triangle {
 
         return firstFactor && secondFactor && thirdFactor;
     }
-
-    public Triangle moveTriangle(double moveX, double moveY) {
+    // maybe fix this in the future
+    public void moveTriangle(double moveX, double moveY) {
         vertex1.movePoint(moveX, moveY);
         vertex2.movePoint(moveX, moveY);
         vertex3.movePoint(moveX, moveY);
-        return new Triangle(vertex1, vertex2, vertex3);
     }
 
     public Point getVertex1() {
