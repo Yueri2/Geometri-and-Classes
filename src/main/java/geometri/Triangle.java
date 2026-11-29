@@ -1,11 +1,8 @@
-package geometri.TriangleClasses;
-
-import geometri.Line;
-import geometri.Point;
+package geometri;
 
 import java.util.Arrays;
 
-public class Triangle {
+public abstract class Triangle implements Geometri {
     protected Point vertex1;
     protected Point vertex2;
     protected Point vertex3;
@@ -32,12 +29,14 @@ public class Triangle {
         return (this.vertex1.toString()) + ", " + (this.vertex2.toString()) + ", " + (this.vertex3.toString());
     }
 
-    public double getTriangleCircumference() {
+    @Override
+    public double getGeometriCircumference() {
         return (triangleLine1.getLineLength() + triangleLine2.getLineLength() + triangleLine3.getLineLength());
     }
 
-    public double getTriangleArea() {
-        double halfCircumference = getTriangleCircumference()/2;
+    @Override
+    public double getGeometriArea() {
+        double halfCircumference = getGeometriCircumference()/2;
         double side1 = triangleLine1.getLineLength();
         double side2 = triangleLine2.getLineLength();
         double side3 = triangleLine3.getLineLength();
@@ -77,11 +76,11 @@ public class Triangle {
         return firstFactor && secondFactor && thirdFactor;
     }
 
-    public Triangle moveTriangle(double moveX, double moveY) {
+    @Override
+    public void moveGeometry(double moveX, double moveY) {
         vertex1.movePoint(moveX, moveY);
         vertex2.movePoint(moveX, moveY);
         vertex3.movePoint(moveX, moveY);
-        return new Triangle(vertex1, vertex2, vertex3);
     }
 
     public Point getVertex1() {

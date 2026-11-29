@@ -1,8 +1,6 @@
-package geometri.TriangleClasses;
+package geometri;
 
-import geometri.Point;
-
-public class EquilateralTriangle extends Triangle {
+public class EquilateralTriangle extends Triangle implements Geometri {
     public EquilateralTriangle(Point leftVertex, double sideLength) {
         super(
                 leftVertex, // p1

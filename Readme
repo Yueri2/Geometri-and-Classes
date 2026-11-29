@@ -33,7 +33,7 @@ Elev - Uppgift: geometri och klasser
     [X] Konstruktorn till RightAngledTriangle ska ta in en punkt som markerar hörnet för den räta vinkeln,
     samt två sidlängder för de båda kateterna. Med informationen från dessa kan ni nu skapa en korrekt triangel i subklassens konstruktor.
 
-    [] Konstruktorn till IsoscelesTriangle ska ta in en punkt för triangelns vänstra hörn, en sidlängd för triangelns bas
+    [X] Konstruktorn till IsoscelesTriangle ska ta in en punkt för triangelns vänstra hörn, en sidlängd för triangelns bas
     och en längd för triangelns höjd, Med informationen från dessa kan ni nu skapa en korrekt triangel i subklassens konstruktor.
 
     [] Konstruktorn till ScaleneTriangle ska ta in tre punkter och sätta dem till hörn. Nu måste ni garantera att dessa ger

@@ -1,6 +1,4 @@
-package geometri.TriangleClasses;
-
-import geometri.Point;
+package geometri;
 
 public class RightAngledTriangle extends Triangle {
 
