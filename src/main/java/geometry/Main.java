@@ -1,7 +1,6 @@
-package geometri;
+package geometry;
 
-import geometri.TriangleClasses.EquilateralTriangle;
-import geometri.TriangleClasses.Triangle;
+
 
 public class Main {
     public static void main(String[] args) {

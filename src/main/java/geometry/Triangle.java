@@ -1,4 +1,4 @@
-package geometri;
+package geometry;
 
 import java.util.Arrays;
 

@@ -1,4 +1,4 @@
-package geometri;
+package geometry;
 
 public class EquilateralTriangle extends Triangle implements Geometri {
     public EquilateralTriangle(Point leftVertex, double sideLength) {

@@ -1,13 +1,16 @@
 package geometri;
 
+import geometry.Point;
 import org.junit.jupiter.api.*;
 
 public class PointTest {
     private Point point;
+    private Point point2;
 
     @BeforeEach
     public void setup() {
         point = new Point(3, 4);
+        point2 = new Point(-3, -4);
     }
 
     @Test
@@ -20,8 +23,12 @@ public class PointTest {
 
     @Test
     public void testGetDistanceFromOrigo() {
-        double expected = 5;
-        double actual = point.getDistanceFromOrigo();
-        Assertions.assertEquals(expected, actual, "The distance is incorrect");
+        double expectedPoint1 = 5;
+        double actualPoint1 = point.getDistanceFromOrigo();
+        Assertions.assertEquals(expectedPoint1, actualPoint1, "The distance is incorrect");
+
+        double expectedPoint2 = 5;
+        double actualPoint2 = point2.getDistanceFromOrigo();
+        Assertions.assertEquals(expectedPoint2, actualPoint2, "The distance is incorrect");
     }
 }

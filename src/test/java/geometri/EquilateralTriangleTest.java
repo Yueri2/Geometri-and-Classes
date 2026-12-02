@@ -1,5 +1,8 @@
 package geometri;
 
+import geometry.EquilateralTriangle;
+import geometry.Point;
+import geometry.Triangle;
 import org.junit.jupiter.api.*;
 
 public class EquilateralTriangleTest {

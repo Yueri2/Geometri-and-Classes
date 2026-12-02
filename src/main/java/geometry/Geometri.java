@@ -1,4 +1,4 @@
-package geometri;
+package geometry;
 
 public interface Geometri {
     double getGeometriCircumference();
