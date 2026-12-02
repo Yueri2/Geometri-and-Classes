@@ -1,4 +1,6 @@
-package geometri.TriangleClasses;
+package geometri;
 
 public class ScaleneTriangle {
+
+    //
 }

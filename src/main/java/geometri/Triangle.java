@@ -1,11 +1,8 @@
-package geometri.TriangleClasses;
-
-import geometri.Line;
-import geometri.Point;
+package geometri;
 
 import java.util.Arrays;
 
-public abstract class Triangle {
+public abstract class Triangle implements Geometri {
     protected Point vertex1;
     protected Point vertex2;
     protected Point vertex3;
@@ -27,23 +24,24 @@ public abstract class Triangle {
         this.triangleLine3 = new Line(vertex3, vertex1);
     }
 
-
-    // make it print in a better way so its clear
     @Override
     public String toString() {
         return (this.vertex1.toString()) + ", " + (this.vertex2.toString()) + ", " + (this.vertex3.toString());
     }
 
-    public double getTriangleCircumference() {
+    @Override
+    public double getGeometriCircumference() {
         return (triangleLine1.getLineLength() + triangleLine2.getLineLength() + triangleLine3.getLineLength());
     }
 
-    public double getTriangleArea() {
-        double halfCircumference = getTriangleCircumference()/2;
+    @Override
+    public double getGeometriArea() {
+        double halfCircumference = getGeometriCircumference()/2;
         double side1 = triangleLine1.getLineLength();
         double side2 = triangleLine2.getLineLength();
         double side3 = triangleLine3.getLineLength();
-        return Math.sqrt( halfCircumference * (halfCircumference - side1) * (halfCircumference - side2 ) * (halfCircumference - side3 ));
+        double area = Math.sqrt( halfCircumference * (halfCircumference - side1) * (halfCircumference - side2 ) * (halfCircumference - side3 ));
+        return area;
     }
 
     public boolean checkUniformTriangle(Triangle refrenceTriangle) {
@@ -77,8 +75,9 @@ public abstract class Triangle {
 
         return firstFactor && secondFactor && thirdFactor;
     }
-    // maybe fix this in the future
-    public void moveTriangle(double moveX, double moveY) {
+
+    @Override
+    public void moveGeometry(double moveX, double moveY) {
         vertex1.movePoint(moveX, moveY);
         vertex2.movePoint(moveX, moveY);
         vertex3.movePoint(moveX, moveY);
