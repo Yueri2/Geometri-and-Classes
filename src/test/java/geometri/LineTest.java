@@ -50,6 +50,4 @@ public class LineTest {
         boolean actual2 = Line.isParallel(parallelLine2, line);
         Assertions.assertEquals(expected2, actual2, "They are not Parallel");
     }
-
-
 }
