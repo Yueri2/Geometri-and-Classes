@@ -2,7 +2,7 @@ package geometry;
 
 import java.util.Arrays;
 
-public abstract class Triangle implements Geometri {
+public abstract class Triangle implements Geometri, ShapeInfo {
     protected Point vertex1;
     protected Point vertex2;
     protected Point vertex3;
@@ -25,8 +25,20 @@ public abstract class Triangle implements Geometri {
     }
 
     @Override
+    public String getShapeType() {
+        return getSubclassType();
+    }
+
+    @Override
+    public String describe(){
+        return getShapeType() + ": " + toString();
+    }
+
+    public abstract String getSubclassType();
+
+    @Override
     public String toString() {
-        return (this.vertex1.toString()) + ", " + (this.vertex2.toString()) + ", " + (this.vertex3.toString());
+        return this.vertex1.toString() + " " + this.vertex2.toString() + " " + this.vertex3.toString();
     }
 
     @Override
@@ -82,6 +94,13 @@ public abstract class Triangle implements Geometri {
         vertex2.movePoint(moveX, moveY);
         vertex3.movePoint(moveX, moveY);
     }
+
+    protected void updateLines() {
+        this.triangleLine1 = new Line(vertex1, vertex2);
+        this.triangleLine2 = new Line(vertex2, vertex3);
+        this.triangleLine3 = new Line(vertex3, vertex1);
+    }
+
 
     public Point getVertex1() {
         return vertex1;

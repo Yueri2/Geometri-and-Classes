@@ -25,11 +25,6 @@ public class Line {
     }
 
     public static boolean isParallel(Line line1, Line line2) {
-        // The slope of the first line is  𝑚1= 𝑦2−𝑦1 / 𝑥2−𝑥1
-        // and the slope of the second is  𝑚2= 𝑦4−𝑦3 / 𝑥4−𝑥3
-        // The lines are parallel if and only if  𝑚1=𝑚2
-        // or try to see if both k's are equal
-
         return line1.getKValue() == line2.getKValue();
     }
 

@@ -9,4 +9,20 @@ public class RightAngledTriangle extends Triangle {
                 new Point(rightAngleVertex.getX(), rightAngleVertex.getY() + cathetus2)
         );
     }
+    public double[] getAngles() {
+        double cathetus1Length = triangleLine1.getLineLength();
+        double cathetus2Length = triangleLine3.getLineLength();
+
+        double rightAngle = 90;
+        double angleFromCathetus1 = Math.toDegrees(Math.atan(cathetus2Length / cathetus1Length));
+        double angleFromCathetus2 = 90.0 - angleFromCathetus1;
+
+        return new double[] {rightAngle, angleFromCathetus1, angleFromCathetus2};
+
+    }
+
+    @Override
+    public String getSubclassType() {
+        return "RightAngledTriangle";
+    }
 }

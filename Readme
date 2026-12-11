@@ -36,22 +36,63 @@ Elev - Uppgift: geometri och klasser
     [X] Konstruktorn till IsoscelesTriangle ska ta in en punkt för triangelns vänstra hörn, en sidlängd för triangelns bas
     och en längd för triangelns höjd, Med informationen från dessa kan ni nu skapa en korrekt triangel i subklassens konstruktor.
 
-    [] Konstruktorn till ScaleneTriangle ska ta in tre punkter och sätta dem till hörn. Nu måste ni garantera att dessa ger
+    [X] Konstruktorn till ScaleneTriangle ska ta in tre punkter och sätta dem till hörn. Nu måste ni garantera att dessa ger
     tre olika sidlängder. Med informationen från dessa kan ni nu skapa en korrekt triangel i subklassens konstruktor.
 
-    [] Fundera nu på synligheten för alla metoder i “Triangle”. Vilka ska vara public/private/protected?
+    [X] Fundera nu på synligheten för alla metoder i “Triangle”. Vilka ska vara public/private/protected?
 
-    [] Lägg till en metod med signaturen: public String toString() i klassen “Triangle” som returnerar de tre punkterna
+    [X] Lägg till en metod med signaturen: public String toString() i klassen “Triangle” som returnerar de tre punkterna
     som triangeln består av, som en sträng. Ex. “(0, 0) (5, 0) (1, 3)”
 
-    [] Lägg till metoden double[] getAngles() i klassen “RightAngledTriangle”. Som returnerar en lista med triangelns vinklar i grader.
+    [X] Lägg till metoden double[] getAngles() i klassen “RightAngledTriangle”. Som returnerar en lista med triangelns vinklar i grader.
 
-    [] Lägg till en överskuggad metod med signaturen: public String toString() i klassen  "IsoscelesTriangle" som även skriver ut basvinklarna.
+    [X] Lägg till en överskuggad metod med signaturen: public String toString() i klassen  "IsoscelesTriangle" som även skriver ut basvinklarna.
     Ex. “(0, 0) (5, 0) (1, 3) with base angle: 65 degrees”
 
     I det här stadiet ska ni ha implementerat så mycket av tidigare uppgifter som möjligt, som ni har hunnit (bortsett från det kursiva).
-    [ ] Fundera ut vilken klass som är mest logisk att göra om till en abstrakt klass, vilka metoder som ska vara abstrakta samt om något
+    [X] Fundera ut vilken klass som är mest logisk att göra om till en abstrakt klass, vilka metoder som ska vara abstrakta samt om något
         konkret (eller abstrakt) ska läggas till i superklassen eller de olika subklasserna. Glöm  i så fall inte överskuggning i subklasser.
 
     Sista steget av Triangelprogrammet är att lägga till interface(s) till era klasser, alternativt motivera/abstrahera redan existerande funktionalitet genom ett interface.
     Ni ska helst hitta på egna interface som ger klasserna en viss typ av gemensam funktionalitet. Detta handlar om att utöka det vi redan har skapat.
+
+    //
+
+    Testa er kod - färdigt testfall
+    Skapa en ny klass som ska heta TriangleTest med en egen main-metod som enbart är till för att testa er kod utifrån nedan beskrivna testfall.
+
+    När ni “verifierar något” så görs det genom att ni skriver ut resultatet av ett booleskt uttryck i terminalen ihop med en kort kommentar för vilket testfall som utförs. Ni måste göra själva jämförelsen på en egen kodrad, sedan skriva ut resultatet.
+
+    Ex. Testfall för avstånd till origo för en punkt med koordinaterna (1, 1):
+    // Test case 1a: Point’s distance from origo
+    Point testPoint = new Point(1, 1);
+    boolean test1a = testPoint.getDistanceToOrigo() - Math.sqrt(2) > 0.0001;
+    System.out.println(“Point, test case  1a: ” + test1a)
+
+
+    Testfall
+    Testa Point: Skapa en punkt med koordinaterna (3, 4) och en punkt med koordinaterna (-3, -4).
+    Beräkna nu avståndet till origo för båda punkterna. Verifiera att avståndet är 5 i båda fallen.
+    Använd metoden för att flytta en punkt vertikalt med ±3 steg. Verifiera att det nya y-värdet blir korrekt.
+    Använd metoden för att flytta en punkt horisontellt med ±3 steg. Verifiera att det nya x-värdet blir korrekt.
+
+
+    Testa Line: Skapa nu två nya punkter med koordinaterna (-1, -1) och (2, 2). Skapa sedan en linje med hjälp av dina två punkter.
+    Beräkna nu avståndet mellan de två punkterna med er funktion för en Line. Verifiera att ni får tillbaka ett svar som motsvarar 18.
+    Förläng nu din linje med skalären 2 med din funktion som kan göra detta. Verifiera att den nya längden blir 72.
+    Skapa nu två nya linjer.
+    Den första med koordinaterna: (0, 0) och (3, 3).
+    Den andra med koordinaterna: (0, 0) och (5, 0)
+    Verifiera att den första linjen är parallell med er tidigare linje.
+    Verifiera att den andra linjen inte är parallell med er tidigare linje.
+
+
+    Testa “Triangle”: Skapa nu en instans av RightAngledTriangle med hörnet (1, 1). och ena sidan 3 och den andra sidan 4.
+    Verifiera nu att hörnen på triangeln är (1, 1), (4, 1) och (1, 5). Eller liknande beroende på hur ni har skrivit in i er konstruktor.
+    Verifiera nu att triangelns omkrets är 12
+    Verifiera att triangelns area är 6.
+    Anropa metoden toString() och verifiera att strängen du fått tillbaka är:
+    “(1, 1) (4, 1) (1, 5)” 	eller nu beroende på hur din toString() ser ut.
+    Anropa till sist metoden getAngles() som bara borde finnas för RightAngledTriangle. Verifiera nu att den listan med vinklar du får tillbaka innehåller vinklarna: 90 grader, 36.8699 grader samt 53.1301 grader.
+    För att vara riktigt säkra, skapa nu egna testfall för en av era tre andra triangelklasser. Testa alla metoder som ni testat för RightAngledTriangle (a-d) för det nya triangelobjektet som ni har skapat.
+    I slutet ska ni alltså ha testat både klassen RightAngledTriangle och en annan av era triangelklasser.

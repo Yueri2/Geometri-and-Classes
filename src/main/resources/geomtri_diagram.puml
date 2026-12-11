@@ -2,7 +2,6 @@
 
 skinparam groupInheritance 2
 skinparam linetype ortho
-skinparam nodesep 25
 skinparam nodesep 60
 
 <style>
@@ -16,78 +15,107 @@ circle {
 }
 </style>
 
-
-package "Geometri" {
-class Point {
-	- x: double
-    - y: double
-    + Point(x: double, y: double)
-	+ toString() : String
-    + movePoint(moveX: double, MoveY: double)
-	+ moveHorizontal(distance : double)
-	+ moveVertical(distance : double)
-    + getDistanceFromOrigo() : double
-	+ getX() : double
-	+ setX(newX : double) : void
-	+ getY() : double 
-	+ setY(newX : double) : void
-
+package "geometry" {
+    interface Geometri {
+        + getGeometriCircumference() : double
+        + getGeometriArea() : double
+        + moveGeometry(moveX : double, moveY : double) : void
     }
 
-class Line {
-    - startpoint: Point
-    - endPoint: Point
-    + Line(start: Point, end: Point)
-    + toString() : String
-    + getLineLength(): double
-	+ extendLineByScalar(constant : double) : void
-	+ <<static>> isParallel(line1 : Line, line2 : Line) : Boolean
-	+ getStartpoint() : Point
-	+ getEndepoint() : Point
-	+ getDeltaX() : double
-	+ getDeltaY() : double
-	+ getKValue() : double 
+    interface ShapeInfo {
+        + getShapeType() : String
+        + describe() : String
     }
 
-class Triangle {
-	- vertex1 : Point
-	- vertex2 : Point
-	- vertex3 : Point
-	- triangleLine1 : Line
-	- triangleLine2 : Line
-	- triangleLine3 : Line
-	+ toString() : String
-    + getTriangleCircumference() : double
-    + getTriangleArea() : double
-    + checkUniformTriangle(refrenceTriangle : Triangle) : boolean
-    + checkCongurentriangle(refrenceTriangle : Triangle) : boolean
-    + moveTriangle(moveX, moveY : double) : Triangle
-    + getVertex1() : Point
-    + setVertex1(vertex : Point) : void
-    + getVertex2() : Point
-    + setVertex2(vertex : Point) : void
-    + getVertex3() : Point
-    + setVertex3(vertex : Point) : void
+    class Point {
+        - x : double
+        - y : double
+        + Point(x : double, y : double)
+        + toString() : String
+        + moveHorizontal(distance : double) : void
+        + moveVertical(distance : double) : void
+        + movePoint(moveX : double, moveY : double) : void
+        + getDistanceFromOrigo() : double
+        + getX() : double
+        + setX(newX : double) : void
+        + getY() : double
+        + setY(newY : double) : void
+    }
+
+    class Line {
+        - startPoint : Point
+        - endPoint : Point
+        + Line(startPoint : Point, endPoint : Point)
+        + toString() : String
+        + getLineLength() : double
+        + extendLineByScalar(constant : double) : void
+        + {static} isParallel(line1 : Line, line2 : Line) : boolean
+        + getStartpoint() : Point
+        + getEndPoint() : Point
+        + getDeltaX() : double
+        + getDeltaY() : double
+        + getKValue() : double
+    }
+
+    abstract class Triangle {
+        # vertex1 : Point
+        # vertex2 : Point
+        # vertex3 : Point
+        # triangleLine1 : Line
+        # triangleLine2 : Line
+        # triangleLine3 : Line
+        + Triangle()
+        + Triangle(vertex1 : Point, vertex2 : Point, vertex3 : Point)
+        + toString() : String
+        + getGeometriCircumference() : double
+        + getGeometriArea() : double
+        + checkUniformTriangle(refrenceTriangle : Triangle) : boolean
+        + checkCongurentriangle(refrenceTriangle : Triangle) : boolean
+        + moveGeometry(moveX : double, moveY : double) : void
+        + getVertex1() : Point
+        + setVertex1(vertex : Point) : void
+        + getVertex2() : Point
+        + setVertex2(vertex : Point) : void
+        + getVertex3() : Point
+        + setVertex3(vertex : Point) : void
+        + {abstract} getSubclassType() : String
+        # updateLines() : void
+    }
+
+    class EquilateralTriangle {
+        + EquilateralTriangle(leftVertex : Point, sideLength : double)
+    }
+
+    class IsoscelesTriangle {
+        - base : double
+        - height : double
+        + IsoscelesTriangle(leftVertex : Point, base : double, height : double)
+        + toString() : String
+    }
+
+    class RightAngledTriangle {
+        + RightAngledTriangle(rightAngleVertex : Point, cathetus1 : double, cathetus2 : double)
+        + getAngles() : double[]
+    }
+
+    class ScaleneTriangle {
+        + ScaleneTriangle(vertex1 : Point, vertex2 : Point, vertex3 : Point)
+    }
+
+    circle junction <<hide>>
+
+    Triangle ..|> Geometri
+    Triangle ..|> ShapeInfo
+
+    junction --|> Triangle
+    EquilateralTriangle -- junction
+    IsoscelesTriangle -- junction
+    RightAngledTriangle -- junction
+    ScaleneTriangle -- junction
+
+    Line --> Point
+    Triangle --> Line
+    Triangle --> Point
 }
 
-class EquilateralTriangle
-
-class IsoscelesTriangle
-
-class RightAngledTriangle
-
-class ScaleneTriangle
-
-circle junction <<hide>>
-
-junction --|> Triangle
-EquilateralTriangle -- junction
-IsoscelesTriangle -- junction
-RightAngledTriangle -- junction
-ScaleneTriangle -- junction
-
-Line --> Point
-Triangle --> Line
-Triangle --> Point
-
-@endum
+@enduml
